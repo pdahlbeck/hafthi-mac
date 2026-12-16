@@ -38,6 +38,7 @@ jobs:
           tap_dir="$(brew --repo pdahlbeck/hafthi-mac)"
           mkdir -p "$tap_dir/Casks"
           cp Casks/hafthi.rb "$tap_dir/Casks/hafthi.rb"
+          brew trust --cask pdahlbeck/hafthi-mac/hafthi
           brew info --cask pdahlbeck/hafthi-mac/hafthi
       - name: Verify Apple Silicon app signature
         run: |
