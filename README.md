@@ -1,7 +1,12 @@
 # Hafþi for Mac
+
+[![macOS build](https://github.com/pdahlbeck/hafthi-mac/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/pdahlbeck/hafthi-mac/actions/workflows/build.yml)
+
 <img width="1672" height="941" alt="57007fb1-e88d-46fa-b954-6b6d58689367" src="https://github.com/user-attachments/assets/feafbd72-97e5-4503-80d3-8039c6f449ea" />
 
 A native macOS version of [Hafþi for Linux](https://github.com/pdahlbeck/hafthi), written in Swift and AppKit. [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) handles terminal emulation; Metal rendering is used when available, with a Core Graphics fallback.
+
+**Project status:** Actively maintained, with a focus on build compatibility, packaging, reliability and documentation between beta releases. Development builds are distinct from tagged releases.
 
 ## Download
 
@@ -109,6 +114,19 @@ To create a standalone app bundle locally:
 bash build-app.sh
 open build/Hafþi.app
 ```
+
+## Development and maintenance
+
+The [macOS build workflow](https://github.com/pdahlbeck/hafthi-mac/actions/workflows/build.yml) builds the app on Apple Silicon, verifies its signature and bundled resources, tests Ghost Tasks and Cask generation, and checks the downloadable ZIP. It runs on pushes, pull requests and a monthly schedule; maintainers can also run it manually from Actions. These checks do not publish a release or update the Homebrew tap.
+
+Quick regression checks from the repository root:
+
+```sh
+sh tests/ghost-interactive.sh
+python3 tests/update-cask.py
+```
+
+The Cask test uses a temporary ZIP and does not change the checked-in Cask. For bug reports, include the app version or commit, macOS version, shell and reproduction steps in [GitHub Issues](https://github.com/pdahlbeck/hafthi-mac/issues).
 
 ## Port status
 

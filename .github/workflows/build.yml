@@ -3,12 +3,27 @@ name: Build macOS app
 on:
   push:
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 7 1 * *'
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: macos-15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Check shell syntax and property list
+        run: |
+          sh -n build-app.sh
+          sh -n Sources/HafthiMac/Resources/g
+          sh -n tests/ghost-interactive.sh
+          plutil -lint Info.plist
+      - name: Check Cask generator
+        run: python3 tests/update-cask.py
       - name: Check interactive Ghost Tasks
         run: sh tests/ghost-interactive.sh
       - name: Build with SwiftPM

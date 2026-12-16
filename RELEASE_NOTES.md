@@ -1,14 +1,13 @@
-Hafþi beta 27 for Apple Silicon Macs (macOS 13 or later).
+# Hafþi 0.1.0 beta 28
 
-- Fix the Ghost Tasks icon so a click opens and closes the drawer. Only the window that owns a running task shows its clickable icon.
-- Verify the icon's hit target and button action in the packaged macOS app during CI and release builds.
-- Show a small animated pixel ghost in the top-right corner while a Ghost Task is running. Click it to open or close the task drawer, or use Control + G. It disappears when the last task finishes.
-- Sign the packaged app in both CI and release builds, and verify the Apple Silicon executable and signature after unpacking the ZIP.
-- Ghost Tasks run in a private background PTY within the original Hafþi window. Open or hide its drawer with Control + G, including when a command asks for a password or confirmation later.
-- Use `ghost brew upgrade` or `ghost make -j4` to start a task without colliding with shell shortcuts named `g`. The shorter `g` remains available. In Hafþi Fish sessions it is bound to Ghost Tasks after your Fish configuration loads; your Git shortcut elsewhere is unchanged. In zsh, use `ghost` if `g` is already taken.
-- Run `ghost jobs` to see tasks and `ghost log ghost1` to read captured output. One Ghost Task runs per window at a time.
-- Download `Hafthi-0.1.0-beta.27-macOS-arm64.zip`, unzip it, and replace `Hafþi.app` in Applications. No Xcode or build tools are needed.
+For Apple Silicon Macs (macOS 13 or later).
 
-This beta is ad hoc signed but not notarized with an Apple Developer ID. macOS may block it on first launch. After trying to open it, open System Settings → Privacy & Security → Open Anyway to approve this specific app.
+- Choose Automatic, Fish or Zsh for new terminal windows in Preferences → Terminal.
+- Check whether Homebrew and Fish are installed and launch the corresponding installation flow from Hafþi.
+- Use Homebrew from Hafþi even when the app starts from Finder.
+- Install the ready-made app using the Homebrew Cask; no Swift compilation is required.
+- Ghost Tasks retain the clickable indicator and interactive drawer introduced in beta 27.
 
-Source code: https://github.com/pdahlbeck/hafthi-mac
+Download [Hafthi-0.1.0-beta.28-macOS-arm64.zip](https://github.com/pdahlbeck/hafthi-mac/releases/tag/v0.1.0-beta.28), unzip it and replace `Hafþi.app` in Applications. No Xcode or build tools are needed to run it. The app is ad hoc signed, not notarized. macOS may require **System Settings → Privacy & Security → Open Anyway** on first launch.
+
+Development on `main` includes changes made after beta 28, such as the dedicated Homebrew integration card. Those changes are not part of the tagged beta 28 download. See the [README](README.md) for development builds and [releases](https://github.com/pdahlbeck/hafthi-mac/releases) for published versions.
